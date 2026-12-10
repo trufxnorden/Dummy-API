@@ -1,6 +1,7 @@
 const typeDefs = `
   extend type Query {
     devicesInfo(id: String): [Devices!]!
+    devices(id: String): [Devices!]!
   }
 `;
 

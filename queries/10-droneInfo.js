@@ -1,6 +1,7 @@
 const typeDefs = `
   extend type Query {
     droneInfo(id: String!): [Drone!]!
+    drone(id: String!): [Drone!]!
   }
 `;
 

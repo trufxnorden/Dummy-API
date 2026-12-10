@@ -1,33 +1,51 @@
 const express = require('express');
-const { buildSchema, execute, parse, validate } = require('graphql');
-const profileListQuery = require('./queries/profileList');
-const screenshotQuery = require('./queries/screenshot');
-const dronetypesQuery = require('./queries/dronetypes');
-const reportQuery = require('./queries/report');
-const notifyQuery = require('./queries/notify');
-const localPatchInfoQuery = require('./queries/localPatchInfo');
-const linkNodeListQuery = require('./queries/linkNodeList');
-const nodesNetworkingQuery = require('./queries/nodesNetworking');
-const gfskDataQuery = require('./queries/gfskData');
-const gfskProtoQuery = require('./queries/gfskProto');
-const getSigParseImageQuery = require('./queries/getSigParseImage');
-const events_aggregationQuery = require('./queries/events_aggregation');
-const events_by_pagingQuery = require('./queries/events_by_paging');
-const airDefenceAreaQuery = require('./queries/airDefenceArea');
-const autoAttackQuery = require('./queries/autoAttack');
-const autoAttackConfigQuery = require('./queries/autoAttackConfig');
-const autocaliProgressQuery = require('./queries/autocaliProgress');
-const blacklistQuery = require('./queries/blacklist');
-const detectingBandsQuery = require('./queries/detectingBands');
-const deviceStatQuery = require('./queries/deviceStat');
-const devicesInfoQuery = require('./queries/devicesInfo');
-const droneInfoQuery = require('./queries/droneInfo');
-const droneAdsBQuery = require('./queries/droneAdsB');
-const droneIDsQuery = require('./queries/droneIDs');
-const dronetracesQuery = require('./queries/dronetraces');
-const eventsQuery = require('./queries/events');
-const checkQuery = require('./queries/check');
-const get_gvs_confQuery = require('./queries/get_gvs_conf');
+const { buildSchema, execute, parse, validate, getOperationAST, GraphQLError } = require('graphql');
+const profileListQuery = require('./queries/26-profileList');
+const screenshotQuery = require('./queries/28-screenshot');
+const sensorQuery = require('./queries/29-sensor');
+const spdReportQuery = require('./queries/30-spdReport');
+const spoofStatusQuery = require('./queries/31-spoofStatus');
+const storageQuery = require('./queries/32-storage');
+const sysCapabilitiesQuery = require('./queries/46-sysCapabilities');
+const dronetypesQuery = require('./queries/14-dronetypes');
+const timeQuery = require('./queries/33-time');
+const timeZoneQuery = require('./queries/34-timeZone');
+const unknownSignalQuery = require('./queries/35-unknownSignal');
+const unlinkNodeListQuery = require('./queries/36-unlinkNodeList');
+const upgradeQuery = require('./queries/37-upgrade');
+const versionQuery = require('./queries/38-version');
+const vsgeventQuery = require('./queries/39-vsgeventSingle');
+const vsgeventsQuery = require('./queries/40-vsgeventsMultiple');
+const vsgeventsimageQuery = require('./queries/41-vsgeventsimage');
+const whitelistQuery = require('./queries/42-whitelist');
+const widebandJammerQuery = require('./queries/43-widebandJammer');
+const widebandJammer2Query = require('./queries/44-widebandJammer2');
+const wifilistQuery = require('./queries/45-wifilist');
+const reportQuery = require('./queries/27-report');
+const notifyQuery = require('./queries/25-notify');
+const localPatchInfoQuery = require('./queries/23-localPatchInfo');
+const linkNodeListQuery = require('./queries/22-linkNodeList');
+const nodesNetworkingQuery = require('./queries/24-nodesNetworking');
+const gfskDataQuery = require('./queries/20-gfskData');
+const gfskProtoQuery = require('./queries/21-gfskProto');
+const getSigParseImageQuery = require('./queries/18-getSigParseImage');
+const events_aggregationQuery = require('./queries/16-events_aggregation');
+const events_by_pagingQuery = require('./queries/17-events_by_paging');
+const airDefenceAreaQuery = require('./queries/01-airDefenceArea');
+const autoAttackQuery = require('./queries/02-autoAttack');
+const autoAttackConfigQuery = require('./queries/03-autoAttackConfig');
+const autocaliProgressQuery = require('./queries/04-autocaliProgress');
+const blacklistQuery = require('./queries/05-blacklist');
+const detectingBandsQuery = require('./queries/07-detectingBands');
+const deviceStatQuery = require('./queries/08-deviceStat');
+const devicesInfoQuery = require('./queries/09-devicesInfo');
+const droneInfoQuery = require('./queries/10-droneInfo');
+const droneAdsBQuery = require('./queries/11-droneAdsB');
+const droneIDsQuery = require('./queries/12-droneIDs');
+const dronetracesQuery = require('./queries/13-dronetraces');
+const eventsQuery = require('./queries/15-events');
+const checkQuery = require('./queries/06-check');
+const get_gvs_confQuery = require('./queries/19-get_gvs_conf');
 const { createToken, hasValidToken, user, EXPIRATION_MS } = require('./helpers/auth');
 
 const LOGIN_PATH = '/rf/graphql';
@@ -36,6 +54,10 @@ const MAX_BODY_BYTES = 4096;
 
 const schema = buildSchema(`
   type Query
+
+  type Mutation { login(username: String!, password: String!): LoginResult! }
+  type LoginResult { token: String!, expLen: Float!, user: LoginUser! }
+  type LoginUser { id: String!, displayName: String!, imageUrl: String, role: String!, create_user_maxnum: Int, creator: String }
 
   type reportType {
     avg_duration: Int!
@@ -63,9 +85,26 @@ const schema = buildSchema(`
     lost_time: String
   }
 
-  ${profileListQuery.typeDefs}
-  ${screenshotQuery.typeDefs}
-  ${dronetypesQuery.typeDefs}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
   type NotifyResult {
     regularNotify: [notifyType!]!
@@ -317,21 +356,37 @@ const schema = buildSchema(`
   }
 
 
-  ${reportQuery.typeDefs}
-  ${notifyQuery.typeDefs}
-  ${localPatchInfoQuery.typeDefs}
-  ${linkNodeListQuery.typeDefs}
-  ${nodesNetworkingQuery.typeDefs}
-  ${gfskDataQuery.typeDefs}
-  ${gfskProtoQuery.typeDefs}
-  ${getSigParseImageQuery.typeDefs}
-  ${events_aggregationQuery.typeDefs}
-  ${events_by_pagingQuery.typeDefs}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   ${airDefenceAreaQuery.typeDefs}
   ${autoAttackQuery.typeDefs}
   ${autoAttackConfigQuery.typeDefs}
   ${autocaliProgressQuery.typeDefs}
   ${blacklistQuery.typeDefs}
+  ${checkQuery.typeDefs}
   ${detectingBandsQuery.typeDefs}
   ${deviceStatQuery.typeDefs}
   ${devicesInfoQuery.typeDefs}
@@ -339,12 +394,71 @@ const schema = buildSchema(`
   ${droneAdsBQuery.typeDefs}
   ${droneIDsQuery.typeDefs}
   ${dronetracesQuery.typeDefs}
+  ${dronetypesQuery.typeDefs}
   ${eventsQuery.typeDefs}
-  ${checkQuery.typeDefs}
+  ${events_aggregationQuery.typeDefs}
+  ${events_by_pagingQuery.typeDefs}
+  ${getSigParseImageQuery.typeDefs}
   ${get_gvs_confQuery.typeDefs}
+  ${gfskDataQuery.typeDefs}
+  ${gfskProtoQuery.typeDefs}
+  ${linkNodeListQuery.typeDefs}
+  ${localPatchInfoQuery.typeDefs}
+  ${nodesNetworkingQuery.typeDefs}
+  ${notifyQuery.typeDefs}
+  ${profileListQuery.typeDefs}
+  ${reportQuery.typeDefs}
+  ${screenshotQuery.typeDefs}
+  ${sensorQuery.typeDefs}
+  ${spdReportQuery.typeDefs}
+  ${spoofStatusQuery.typeDefs}
+  ${storageQuery.typeDefs}
+  ${sysCapabilitiesQuery.typeDefs}
+  ${timeQuery.typeDefs}
+  ${timeZoneQuery.typeDefs}
+  ${unknownSignalQuery.typeDefs}
+  ${unlinkNodeListQuery.typeDefs}
+  ${upgradeQuery.typeDefs}
+  ${versionQuery.typeDefs}
+  ${vsgeventQuery.typeDefs}
+  ${vsgeventsQuery.typeDefs}
+  ${vsgeventsimageQuery.typeDefs}
+  ${whitelistQuery.typeDefs}
+  ${widebandJammerQuery.typeDefs}
+  ${widebandJammer2Query.typeDefs}
+  ${wifilistQuery.typeDefs}
 `);
 
 const rootValue = {
+  login({ username, password }) {
+    if (username !== 'user' || password !== 'password') {
+      throw new GraphQLError('Unauthorized', { extensions: { code: 'UNAUTHENTICATED' } });
+    }
+    return { token: createToken(), expLen: EXPIRATION_MS, user };
+  },
+  devices: devicesInfoQuery.devicesInfo,
+  drone: droneInfoQuery.droneInfo,
+  nodes: nodesNetworkingQuery.nodesNetworking,
+  time: timeQuery.time,
+  timeZone: timeZoneQuery.timeZone,
+  unknownSignal: unknownSignalQuery.unknownSignal,
+  unlinkNodeList: unlinkNodeListQuery.unlinkNodeList,
+  upgrade: upgradeQuery.upgrade,
+  version: versionQuery.version,
+  vsgevent: vsgeventQuery.vsgevent,
+  vsgeventSingle: vsgeventQuery.vsgevent,
+  vsgevents: vsgeventsQuery.vsgevents,
+  vsgeventsMultiple: vsgeventsQuery.vsgevents,
+  vsgeventsimage: vsgeventsimageQuery.vsgeventsimage,
+  whitelist: whitelistQuery.whitelist,
+  widebandJammer: widebandJammerQuery.widebandJammer,
+  widebandJammer2: widebandJammer2Query.widebandJammer2,
+  wifilist: wifilistQuery.wifilist,
+  sysCapabilities: sysCapabilitiesQuery.sysCapabilities,
+  storage: storageQuery.storage,
+  spoofStatus: spoofStatusQuery.spoofStatus,
+  spdReport: spdReportQuery.spdReport,
+  sensor: sensorQuery.sensor,
   screenshot: screenshotQuery.screenshot,
   profileList: profileListQuery.profileList,
   dronetypes: dronetypesQuery.dronetypes,
@@ -387,9 +501,6 @@ function handleLogin(body, response) {
 }
 
 async function handleGraphQL(request, response, body) {
-  if (!hasValidToken(request.get('Authorization'))) {
-    return response.status(401).json('Unauthorized');
-  }
   if (typeof body.query !== 'string') {
     return response.status(400).json({ data: null, errors: [{ message: 'query must be a string' }] });
   }
@@ -403,6 +514,14 @@ async function handleGraphQL(request, response, body) {
 
   const errors = validate(schema, document);
   if (errors.length) return response.status(400).json({ data: null, errors });
+
+  const operation = getOperationAST(document, body.operationName);
+  const selections = operation?.selectionSet.selections;
+  const isLogin = operation?.operation === 'mutation' && selections?.length === 1
+    && selections[0].kind === 'Field' && selections[0].name.value === 'login';
+  if (!isLogin && !hasValidToken(request.get('Authorization'))) {
+    return response.status(401).json('Unauthorized');
+  }
 
   const result = await execute({
     schema,

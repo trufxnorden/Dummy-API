@@ -3,6 +3,7 @@ const { demoNodes } = require('../services/nodeService');
 const typeDefs = `
   extend type Query {
     nodesNetworking(id: String): [Node!]!
+    nodes(id: String): [Node!]!
   }
 `;
 
